@@ -5,7 +5,7 @@
   const panels = Array.from(document.querySelectorAll('.site-panel'));
   const links = Array.from(document.querySelectorAll('.top-nav .nav-link'));
   const researchAnchors = ['education', 'experience', 'publications', 'awards'];
-  const titles = { bio: 'Bio', research: 'Research', projects: 'Projects', arcadia: 'My Arcadia' };
+  const titles = { bio: 'Bio', research: 'Research', projects: 'Projects' };
   const rail = document.querySelector('.nav-left');
   const readingNav = document.querySelector('.chapter-index');
   const readingTrack = readingNav.querySelector('.reading-track');

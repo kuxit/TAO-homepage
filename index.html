@@ -16,7 +16,7 @@
       const chapter = location.hash.slice(1);
       const researchAnchors = ['education', 'experience', 'publications', 'awards'];
       root.dataset.panel = researchAnchors.includes(chapter) ? 'research' :
-        (['research', 'projects', 'arcadia'].includes(chapter) ? chapter : 'bio');
+        (['research', 'projects'].includes(chapter) ? chapter : 'bio');
       let savedTheme = null;
       try {
         savedTheme = localStorage.getItem('theme');
@@ -33,7 +33,7 @@
 
   <link rel="stylesheet" href="assets/vendor/academicons/css/academicons.min.css">
   <link rel="preload" href="assets/fonts/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/theme-luka.css?v=20261129-quote">
+  <link rel="stylesheet" href="assets/css/theme-luka.css?v=20261129-navigation">
 </head>
 <body class="theme-luka">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -43,7 +43,6 @@
         <a href="#bio" class="nav-link"><span>Bio</span></a>
         <a href="#research" class="nav-link"><span>Research</span></a>
         <a href="#projects" class="nav-link"><span>Projects</span></a>
-        <a href="#arcadia" class="nav-link"><span>My Arcadia</span></a>
       </div>
       <div class="nav-right">
         <button id="themeToggle" class="theme-toggle" title="Switch to dark theme" aria-label="Dark theme" aria-pressed="false">
@@ -335,15 +334,6 @@
         </div>
       </section>
 
-      <section class="site-panel arcadia-panel" id="arcadia" aria-labelledby="arcadia-title">
-        <h2 class="section-title" id="arcadia-title" tabindex="-1"><span class="section-label">My Arcadia</span></h2>
-        <div class="chapter-empty arcadia-intro">
-          <span class="arcadia-orbit" aria-hidden="true"></span>
-          <p class="chapter-eyebrow">A personal corner · Coming soon</p>
-          <p class="chapter-lead">A little room for life<br>beyond research.</p>
-          <p>Basketball, music, and the things I enjoy.</p>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
@@ -365,7 +355,7 @@
   </dialog>
   <script src="assets/js/conference-gallery.js?v=20260919-conference-moments"></script>
   <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-  <script src="assets/js/chapters.js?v=20260919-reading-progress"></script>
+  <script src="assets/js/chapters.js?v=20261129-navigation"></script>
   <script defer src="assets/js/visitor-map.js?v=20260925-visitor-map"></script>
   <script>
     (function() {

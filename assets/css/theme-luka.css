@@ -543,7 +543,6 @@ body.theme-luka .content {
 html[data-panel="bio"] .site-panel:not(#bio),
 html[data-panel="research"] .site-panel:not(#research),
 html[data-panel="projects"] .site-panel:not(#projects),
-html[data-panel="arcadia"] .site-panel:not(#arcadia),
 .site-panel[hidden] {
   display: none;
 }
@@ -877,25 +876,6 @@ body.theme-luka .chapter-lead {
   line-height: 1.25;
   letter-spacing: -0.035em;
   font-weight: 500;
-}
-
-body.theme-luka .arcadia-intro {
-  position: relative;
-  isolation: isolate;
-}
-
-body.theme-luka .arcadia-orbit {
-  position: absolute;
-  z-index: -1;
-  right: 4%;
-  top: 8%;
-  width: clamp(140px, 24vw, 260px);
-  aspect-ratio: 1;
-  border: 1px solid var(--luka-border);
-  border-radius: 50%;
-  background: radial-gradient(circle at 65% 30%, var(--luka-accent-soft), transparent 70%);
-  opacity: 0.55;
-  pointer-events: none;
 }
 
 body.theme-luka .section {
