@@ -1113,6 +1113,37 @@ body.theme-luka .experience-content {
   flex: 1;
 }
 
+body.theme-luka .experience-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+body.theme-luka .experience-heading .exp-title {
+  margin: 0;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+body.theme-luka #experience .exp-detail {
+  margin: 0.15rem 0 0;
+}
+
+body.theme-luka #experience .timeline-entry::before {
+  top: 22px;
+}
+
+@media (max-width: 640px) {
+  body.theme-luka .experience-heading {
+    flex-direction: column;
+  }
+  body.theme-luka .experience-heading .exp-period {
+    margin-top: 0;
+  }
+}
+
 body.theme-luka .experience-content p {
   margin: 0 0 2px;
 }
