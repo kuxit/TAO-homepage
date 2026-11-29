@@ -468,26 +468,6 @@ body.theme-luka .visitor-stat .icon-svg {
   color: var(--luka-accent);
 }
 
-body.theme-luka .sidebar-motto {
-  margin: 22px auto 0;
-  width: 240px;
-  font-size: 14px;
-  line-height: 1.9;
-  font-style: italic;
-  color: var(--luka-secondary);
-  text-align: left;
-}
-
-body.theme-luka .sidebar-motto .motto-quote {
-  color: var(--luka-accent);
-}
-
-body.theme-luka .welcome-note {
-  display: block;
-  margin-top: 6px;
-  font-style: normal;
-}
-
 body.theme-luka .visitor-map {
   width: 240px;
   max-width: 100%;
@@ -1700,14 +1680,6 @@ body.theme-luka summary:focus-visible {
     flex-basis: 14px;
   }
 
-  body.theme-luka .sidebar-motto {
-    width: 100%;
-    max-width: 300px;
-    margin: 16px auto 0;
-    font-size: 13px;
-    line-height: 1.65;
-    text-align: center;
-  }
 }
 
 @media (max-width: 480px) {
