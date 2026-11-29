@@ -704,6 +704,14 @@ body.theme-luka .conference-photo:nth-child(2) {
   transform: rotate(4deg);
 }
 
+body.theme-luka .conference-photo:nth-child(3) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(94%, 420px);
+  margin-top: 0;
+  transform: rotate(-2deg);
+}
+
 body.theme-luka .photo-pin {
   position: absolute;
   z-index: 2;
