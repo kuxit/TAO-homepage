@@ -932,6 +932,21 @@ body.theme-luka .section-body p {
   margin: 0 0 14px;
 }
 
+.internship-note {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+}
+
+.internship-note::before {
+  content: "";
+  flex: 0 0 1em;
+  height: 1em;
+  transform: translateY(0.12em);
+  background-color: currentColor;
+  mask: url("../img/rocket.svg") center / contain no-repeat;
+}
+
 body.theme-luka .bio-interests {
   margin: 0 0 18px;
   padding-left: 1.35em;
