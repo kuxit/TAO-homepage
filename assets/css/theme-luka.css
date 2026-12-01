@@ -909,6 +909,12 @@ body.theme-luka .section-title {
   letter-spacing: -0.01em;
 }
 
+body.theme-luka .section-title .icon-svg {
+  width: 0.9em;
+  height: 0.9em;
+  flex: none;
+}
+
 body.theme-luka .section-title::after {
   content: "";
   flex: 1;
