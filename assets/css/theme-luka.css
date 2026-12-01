@@ -533,6 +533,12 @@ html:not(.js) body.theme-luka .visitor-map-canvas {
 }
 
 body.theme-luka .content {
+  --copy-size: 1rem;
+  --caption-size: 0.875rem;
+  --emphasis-weight: 600;
+  font-size: var(--copy-size);
+  font-weight: 400;
+  line-height: 1.65;
   flex: 1;
   min-width: 0;
   margin-left: 320px;
@@ -727,8 +733,8 @@ body.theme-luka .conference-photo img {
 body.theme-luka .conference-photo figcaption {
   margin-top: 12px;
   padding-left: 5px;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--caption-size);
+  font-weight: 400;
   letter-spacing: 0.035em;
   color: #574b3d;
 }
@@ -864,7 +870,7 @@ body.theme-luka .chapter-empty {
 }
 
 body.theme-luka .chapter-eyebrow {
-  font-size: 12px;
+  font-size: var(--caption-size);
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
@@ -872,10 +878,8 @@ body.theme-luka .chapter-eyebrow {
 body.theme-luka .chapter-lead {
   margin: 24px 0;
   color: var(--luka-text);
-  font-size: clamp(29px, 3.6vw, 43px);
-  line-height: 1.25;
-  letter-spacing: -0.035em;
-  font-weight: 500;
+  font-size: var(--copy-size);
+  font-weight: var(--emphasis-weight);
 }
 
 body.theme-luka .section {
@@ -1144,7 +1148,6 @@ body.theme-luka .experience-heading {
 
 body.theme-luka .experience-heading .exp-title {
   margin: 0;
-  line-height: 1.4;
   text-wrap: balance;
 }
 
@@ -1169,21 +1172,22 @@ body.theme-luka .experience-content p {
   margin: 0 0 2px;
 }
 
-body.theme-luka .exp-title {
-  font-size: 16.5px;
+body.theme-luka .content strong,
+body.theme-luka .exp-title,
+body.theme-luka .pub-content .title {
+  font-weight: var(--emphasis-weight);
   color: var(--luka-text);
 }
 
 body.theme-luka .exp-detail {
-  font-size: 15px;
   color: var(--luka-secondary);
 }
 
 body.theme-luka .exp-period {
   margin-top: 1px;
-  font-size: 14px;
+  font-size: var(--caption-size);
   color: var(--luka-accent);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.45;
   text-align: right;
   white-space: nowrap;
@@ -1266,8 +1270,8 @@ body.theme-luka .pub-tag {
   min-height: 23px;
   padding: 3px 8px;
   border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--caption-size);
+  font-weight: var(--emphasis-weight);
   line-height: 1;
   letter-spacing: 0.025em;
   font-variant-numeric: tabular-nums;
@@ -1287,24 +1291,24 @@ body.theme-luka .pub-tag {
 
 body.theme-luka .pub-content .title {
   margin-bottom: 6px;
-  color: var(--luka-text);
-  font-size: 16.5px;
-  font-weight: 600;
-  line-height: 1.48;
   transition: color var(--luka-motion-fast) ease;
 }
 
 body.theme-luka .pub-content .author {
   margin-bottom: 7px;
   color: var(--luka-secondary);
-  font-size: 15px;
-  line-height: 1.58;
 }
 
 body.theme-luka .pub-content .links a {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--caption-size);
+  font-weight: var(--emphasis-weight);
   border-bottom: 0;
+}
+
+body.theme-luka .publications .publication-note {
+  margin-top: 14px;
+  font-size: var(--caption-size);
+  color: var(--luka-secondary);
 }
 
 body.theme-luka .awards-list {
@@ -1712,11 +1716,6 @@ body.theme-luka summary:focus-visible {
     font-size: 20px;
   }
 
-  body.theme-luka .project-card,
-  body.theme-luka .exp-detail,
-  body.theme-luka .pub-content .author {
-    font-size: 14px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
