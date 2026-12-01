@@ -1286,43 +1286,15 @@ body.theme-luka .pub-content .links a {
   border-bottom: 0;
 }
 
-body.theme-luka .awards-grid {
-  list-style: none;
+body.theme-luka .awards-list {
+  list-style: disc outside;
   margin: 0;
-  padding: 0;
+  padding-inline-start: 1.25em;
+  line-height: 1.65;
 }
 
-body.theme-luka .award-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 4px 12px;
-  padding: 14px 0;
-}
-
-body.theme-luka .award-item + .award-item {
-  border-top: 1px solid var(--luka-footer-border);
-}
-
-body.theme-luka .award-item time {
-  color: var(--luka-accent);
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-
-body.theme-luka .award-item p {
-  grid-column: 1 / -1;
-  margin: 0;
-}
-
-body.theme-luka .award-note {
-  color: var(--luka-secondary);
-  font-size: 14px;
-}
-
-body.theme-luka .award-text {
-  color: var(--luka-text);
-  font-size: 15px;
+body.theme-luka .awards-list li + li {
+  margin-top: 0.7em;
 }
 
 body.theme-luka .site-footer {
@@ -1721,7 +1693,6 @@ body.theme-luka summary:focus-visible {
 
   body.theme-luka .project-card,
   body.theme-luka .exp-detail,
-  body.theme-luka .award-text,
   body.theme-luka .pub-content .author {
     font-size: 14px;
   }
