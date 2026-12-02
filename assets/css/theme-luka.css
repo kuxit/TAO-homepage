@@ -555,7 +555,7 @@ html[data-panel="projects"] .site-panel:not(#projects),
 body.theme-luka .site-panel {
   min-height: calc(100svh - 240px);
   scroll-margin-top: 88px;
-  animation: chapter-enter 220ms var(--luka-ease-out) both;
+  animation: chapter-enter 220ms var(--luka-ease-out);
 }
 
 @keyframes chapter-enter {
@@ -577,90 +577,6 @@ body.theme-luka .visually-hidden {
 
 body.theme-luka .site-panel .section-title:focus {
   outline: none;
-}
-
-body.theme-luka .chapter-index {
-  --reading-progress: 0;
-  position: sticky;
-  top: 60px;
-  z-index: 10;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: 14px 0 12px;
-  margin-bottom: 32px;
-  background: var(--luka-bg);
-  border-bottom: 1px solid var(--luka-footer-border);
-  font-size: 13px;
-  transition: background-color var(--luka-motion-base) var(--luka-ease-out);
-}
-
-body.theme-luka .chapter-index a {
-  position: relative;
-  min-height: 44px;
-  box-sizing: border-box;
-  padding: 21px 2px 3px;
-  text-align: center;
-  color: var(--luka-secondary);
-  border-radius: 6px;
-  transition: color var(--luka-motion-fast) ease;
-}
-
-body.theme-luka .chapter-index a[aria-current="location"] {
-  color: var(--luka-accent);
-  font-weight: 600;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  body.theme-luka .chapter-index a:hover {
-    color: var(--luka-accent);
-  }
-}
-
-body.theme-luka .reading-track {
-  position: absolute;
-  top: 21px;
-  left: 12.5%;
-  right: 12.5%;
-  height: 2px;
-  background: var(--luka-border);
-  overflow: hidden;
-}
-
-body.theme-luka .reading-fill {
-  display: block;
-  height: 100%;
-  background: var(--luka-accent);
-  transform: scaleX(var(--reading-progress));
-  transform-origin: left;
-}
-
-body.theme-luka .reading-node {
-  position: absolute;
-  top: 3px;
-  left: calc(50% - 5px);
-  width: 10px;
-  height: 10px;
-  box-sizing: border-box;
-  border: 2px solid var(--luka-border);
-  border-radius: 50%;
-  background: var(--luka-bg);
-  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
-}
-
-body.theme-luka .chapter-index a.is-reached .reading-node {
-  background: var(--luka-accent);
-  border-color: var(--luka-accent);
-}
-
-body.theme-luka .chapter-index a[aria-current="location"] .reading-node {
-  box-shadow: 0 0 0 4px var(--luka-accent-soft);
-}
-
-@media (max-width: 640px) {
-  body.theme-luka .chapter-index {
-    top: 56px;
-    font-size: 12px;
-  }
 }
 
 body.theme-luka .conference-grid {
