@@ -546,8 +546,7 @@ body.theme-luka .content {
 }
 
 /* Chapter visibility is resolved in the head to prevent a flash of every page. */
-html[data-panel="bio"] .site-panel:not(#bio),
-html[data-panel="research"] .site-panel:not(#research),
+html[data-panel="about"] .site-panel:not(#about),
 html[data-panel="projects"] .site-panel:not(#projects),
 .site-panel[hidden] {
   display: none;
@@ -1416,11 +1415,11 @@ body.theme-luka summary:focus-visible {
 }
 
 @media (max-width: 1080px) {
-  html[data-panel]:not([data-panel="bio"]) body.theme-luka .sidebar {
+  html[data-panel="projects"] body.theme-luka .sidebar {
     display: none;
   }
 
-  html[data-panel]:not([data-panel="bio"]) body.theme-luka .content {
+  html[data-panel="projects"] body.theme-luka .content {
     padding-top: 96px;
   }
 

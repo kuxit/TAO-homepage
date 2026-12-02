@@ -5,7 +5,7 @@
   const panels = Array.from(document.querySelectorAll('.site-panel'));
   const links = Array.from(document.querySelectorAll('.top-nav .nav-link'));
   const researchAnchors = ['education', 'experience', 'publications', 'awards'];
-  const titles = { bio: 'Bio', research: 'Research', projects: 'Projects' };
+  const titles = { about: 'About me', projects: 'Projects' };
   const rail = document.querySelector('.nav-left');
   const readingNav = document.querySelector('.chapter-index');
   const readingTrack = readingNav.querySelector('.reading-track');
@@ -17,9 +17,9 @@
 
   function resolve(hash) {
     const id = hash.replace(/^#/, '');
-    if (researchAnchors.includes(id)) return { panel: 'research', anchor: id };
-    if (id === 'about') return { panel: 'bio', anchor: 'about' };
-    return { panel: Object.prototype.hasOwnProperty.call(titles, id) ? id : 'bio' };
+    if (researchAnchors.includes(id)) return { panel: 'about', anchor: id };
+    if (id === 'research') return { panel: 'about', anchor: 'education' };
+    return { panel: id === 'projects' ? 'projects' : 'about' };
   }
 
   function updateRail() {
@@ -34,7 +34,7 @@
 
   function updateReadingProgress() {
     readingFrame = 0;
-    if (root.dataset.panel !== 'research') return;
+    if (root.dataset.panel !== 'about') return;
     const y = window.scrollY;
     const offset = researchOffset();
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -58,7 +58,7 @@
   }
 
   function requestReadingUpdate() {
-    if (root.dataset.panel !== 'research' || readingFrame) return;
+    if (root.dataset.panel !== 'about' || readingFrame) return;
     readingFrame = requestAnimationFrame(updateReadingProgress);
   }
 
@@ -89,7 +89,7 @@
       }
       const navHeight = document.querySelector('.top-nav').getBoundingClientRect().height;
       const inset = window.innerWidth <= 1080 ? 16 : 28;
-      const offset = route.panel === 'research' && route.anchor ? researchOffset() : navHeight + inset;
+      const offset = route.anchor ? researchOffset() : navHeight + inset;
       const top = destination.getBoundingClientRect().top + window.scrollY - offset;
       // Change chapters immediately; animate only the incoming content, not a long page scroll.
       const smooth = smoothAnchor && sameChapter && route.anchor && !reducedMotion.matches;
@@ -108,7 +108,7 @@
       return;
     }
     const id = link.hash.slice(1);
-    if (!Object.prototype.hasOwnProperty.call(titles, id) && id !== 'about' && !researchAnchors.includes(id)) return;
+    if (!Object.prototype.hasOwnProperty.call(titles, id) && !researchAnchors.includes(id)) return;
     event.preventDefault();
     if (location.hash !== link.hash) history.pushState(null, '', link.hash);
     showChapter(true, true);
@@ -122,7 +122,7 @@
   window.addEventListener('load', requestReadingUpdate);
   if ('ResizeObserver' in window) {
     const readingObserver = new ResizeObserver(requestReadingUpdate);
-    readingObserver.observe(document.getElementById('research'));
+    readingObserver.observe(document.getElementById('about'));
   }
   rail.addEventListener('scroll', updateRail, { passive: true });
   showChapter(Boolean(location.hash));

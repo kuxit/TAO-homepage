@@ -14,9 +14,7 @@
       const root = document.documentElement;
       root.classList.add('js');
       const chapter = location.hash.slice(1);
-      const researchAnchors = ['education', 'experience', 'publications', 'awards'];
-      root.dataset.panel = researchAnchors.includes(chapter) ? 'research' :
-        (['research', 'projects'].includes(chapter) ? chapter : 'bio');
+      root.dataset.panel = chapter === 'projects' ? 'projects' : 'about';
       let savedTheme = null;
       try {
         savedTheme = localStorage.getItem('theme');
@@ -33,15 +31,14 @@
 
   <link rel="stylesheet" href="assets/vendor/academicons/css/academicons.min.css">
   <link rel="preload" href="assets/fonts/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/theme-luka.css?v=20261202-type">
+  <link rel="stylesheet" href="assets/css/theme-luka.css?v=20261202-about">
 </head>
 <body class="theme-luka">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <nav class="top-nav" aria-label="Primary navigation">
     <div class="nav-container">
       <div class="nav-left">
-        <a href="#bio" class="nav-link"><span>Bio</span></a>
-        <a href="#research" class="nav-link"><span>Research</span></a>
+        <a href="#about" class="nav-link"><span>About me</span></a>
         <a href="#projects" class="nav-link"><span>Projects</span></a>
       </div>
       <div class="nav-right">
@@ -116,12 +113,12 @@
     </header>
 
     <main class="content" id="main-content" tabindex="-1">
-      <section class="site-panel" id="bio" aria-labelledby="bio-title">
-      <div class="section" id="about">
+      <section class="site-panel" id="about" aria-labelledby="bio-title">
+      <div class="section" id="bio">
         <div class="about-head">
           <h2 class="section-title" id="bio-title" tabindex="-1">
             <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>
-            <span class="section-label">Bio</span>
+            <span class="section-label">About me</span>
           </h2>
           <div class="lang-switch" role="group" aria-label="About Me language">
             <button type="button" class="lang-btn is-active" data-lang="en" aria-label="English" aria-pressed="true">EN</button>
@@ -160,42 +157,12 @@
         </div>
       </div>
 
-      <section class="section conference-moments" aria-labelledby="conference-title">
-        <h2 class="section-title" id="conference-title">
-          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
-          <span class="section-label">Conference Moments</span>
-        </h2>
-        <div class="conference-grid">
-          <figure class="conference-photo">
-            <span class="photo-pin" aria-hidden="true"></span>
-            <a class="conference-photo-link" href="assets/img/conferences/bibm-2025-full.webp" target="_blank" rel="noopener" aria-label="View BIBM ’25 photo in full size" data-caption="BIBM ’25" data-width="2275" data-height="1279">
-              <img src="assets/img/conferences/bibm-2025-thumb.webp" alt="Tao Xie at the IEEE BIBM 2025 conference display" width="1200" height="675" loading="lazy" decoding="async">
-            </a>
-            <figcaption>BIBM ’25</figcaption>
-          </figure>
-          <figure class="conference-photo">
-            <span class="photo-pin" aria-hidden="true"></span>
-            <a class="conference-photo-link" href="assets/img/conferences/kdd-2026-full.webp" target="_blank" rel="noopener" aria-label="View KDD ’26 photo in full size" data-caption="KDD ’26" data-width="1800" data-height="2400">
-              <img src="assets/img/conferences/kdd-2026-thumb.webp" alt="Tao Xie beside the AnchorMoE poster at KDD 2026" width="900" height="1200" loading="lazy" decoding="async">
-            </a>
-            <figcaption>KDD ’26</figcaption>
-          </figure>
-          <figure class="conference-photo">
-            <span class="photo-pin" aria-hidden="true"></span>
-            <a class="conference-photo-link" href="assets/img/conferences/icdm-2026-full.webp" target="_blank" rel="noopener" aria-label="View ICDM ’26 photo in full size" data-caption="ICDM ’26" data-width="1706" data-height="1280">
-              <img src="assets/img/conferences/icdm-2026-thumb.webp" alt="Tao Xie in front of the ICDM 2026 conference sign in Shenyang" width="1200" height="900" loading="lazy" decoding="async">
-            </a>
-            <figcaption>ICDM ’26</figcaption>
-          </figure>
-        </div>
-      </section>
       <blockquote class="bio-quote" lang="zh-Hans" aria-label="引文">
         <p>“人们向我提议的一切，都试图卸去人生命的重负。而在杰米拉天空那些巨鸟沉重的翱翔前，我所渴求并获得的，恰恰是生命的某种重量！”</p>
         <p>“在隆冬我终于明白，我身上有个不可战胜的夏天。”</p>
       </blockquote>
-      </section>
 
-      <section class="site-panel" id="research" aria-labelledby="research-title">
+      <section id="research" aria-labelledby="research-title">
         <h2 class="visually-hidden" id="research-title" tabindex="-1">Research</h2>
         <nav class="chapter-index" aria-label="Research reading navigation">
           <div class="reading-track" role="progressbar" aria-label="Position through research sections" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="reading-fill"></span></div>
@@ -327,6 +294,37 @@
       </div>
       </section>
 
+      <section class="section conference-moments" aria-labelledby="conference-title">
+        <h2 class="section-title" id="conference-title">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span class="section-label">Conference Moments</span>
+        </h2>
+        <div class="conference-grid">
+          <figure class="conference-photo">
+            <span class="photo-pin" aria-hidden="true"></span>
+            <a class="conference-photo-link" href="assets/img/conferences/bibm-2025-full.webp" target="_blank" rel="noopener" aria-label="View BIBM ’25 photo in full size" data-caption="BIBM ’25" data-width="2275" data-height="1279">
+              <img src="assets/img/conferences/bibm-2025-thumb.webp" alt="Tao Xie at the IEEE BIBM 2025 conference display" width="1200" height="675" loading="lazy" decoding="async">
+            </a>
+            <figcaption>BIBM ’25</figcaption>
+          </figure>
+          <figure class="conference-photo">
+            <span class="photo-pin" aria-hidden="true"></span>
+            <a class="conference-photo-link" href="assets/img/conferences/kdd-2026-full.webp" target="_blank" rel="noopener" aria-label="View KDD ’26 photo in full size" data-caption="KDD ’26" data-width="1800" data-height="2400">
+              <img src="assets/img/conferences/kdd-2026-thumb.webp" alt="Tao Xie beside the AnchorMoE poster at KDD 2026" width="900" height="1200" loading="lazy" decoding="async">
+            </a>
+            <figcaption>KDD ’26</figcaption>
+          </figure>
+          <figure class="conference-photo">
+            <span class="photo-pin" aria-hidden="true"></span>
+            <a class="conference-photo-link" href="assets/img/conferences/icdm-2026-full.webp" target="_blank" rel="noopener" aria-label="View ICDM ’26 photo in full size" data-caption="ICDM ’26" data-width="1706" data-height="1280">
+              <img src="assets/img/conferences/icdm-2026-thumb.webp" alt="Tao Xie in front of the ICDM 2026 conference sign in Shenyang" width="1200" height="900" loading="lazy" decoding="async">
+            </a>
+            <figcaption>ICDM ’26</figcaption>
+          </figure>
+        </div>
+      </section>
+      </section>
+
       <section class="site-panel" id="projects" aria-labelledby="projects-title">
         <h2 class="section-title" id="projects-title" tabindex="-1">
           <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>
@@ -360,7 +358,7 @@
   </dialog>
   <script src="assets/js/conference-gallery.js?v=20260919-conference-moments"></script>
   <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-  <script src="assets/js/chapters.js?v=20261129-navigation"></script>
+  <script src="assets/js/chapters.js?v=20261202-about"></script>
   <script defer src="assets/js/visitor-map.js?v=20260925-visitor-map"></script>
   <script>
     (function() {
@@ -434,7 +432,7 @@
       const switcher = document.querySelector('.lang-switch');
       const buttons = Array.from(document.querySelectorAll('.lang-switch .lang-btn'));
       const blocks = Array.from(document.querySelectorAll('.about-lang'));
-      const copy = document.querySelector('#about .section-body');
+      const copy = document.querySelector('#bio .section-body');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       if (!buttons.length || !blocks.length) return;
       let switchRun = 0;
